@@ -382,6 +382,10 @@ M.onClientEndMission = function()
 	INITIALIZED = false
 end
 
+M.onModDeactivated = function(mod)
+	if mod.modname == "powerups" then extensions.unload("PowerUps") end
+end
+
 --M.onInit = function() setExtensionUnloadMode(M, "manual") end
 
 --[[
@@ -495,8 +499,9 @@ M.takePowerup = function(vehicle_id, location_name)
 	PowerUps.takePowerup(vehicle_id, location_name)
 end
 
-M.givePowerup = function(vehicle_id, group_name)
+M.givePowerup = function(vehicle_id, group_name, charge)
 	PowerUps.givePowerup(vehicle_id, group_name)
+	if charge ~= nil then M.setCharge(vehicle_id, charge) end
 end
 
 M.dropPowerup = function(vehicle_id)
