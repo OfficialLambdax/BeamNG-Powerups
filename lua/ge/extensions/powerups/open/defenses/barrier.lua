@@ -80,7 +80,7 @@ M.whileActive = function(data, origin_id, dt)
 	local vehicle = getObjectByID(origin_id)
 	if data.placing == nil then 
 		if MathUtil.velocity(vehicle:getVelocity()) > 1 then
-			Ui.target(origin_id).Toast.info('Must stand still', nil, 1000)
+			Ui.target(origin_id).Toast.info("to place Barrier", 'Must stand still', 1000)
 			return whileActive.Continue()
 		end
 		
@@ -104,7 +104,7 @@ M.whileActive = function(data, origin_id, dt)
 		data.building = true
 		data.build_timer:stopAndReset()
 		data.build_index = data.build_index + 1
-		Ui.target(origin_id).Toast.info('Building ' .. data.build_index .. '/' .. #data.placing, nil, 1000)
+		Ui.target(origin_id).Toast.info('Building ' .. data.build_index .. '/' .. #data.placing, "Keep standing still!", 1000)
 		return whileActive.TargetInfo({pos = data.placing[data.build_index]})
 		
 	elseif data.building and data.build_timer:stop() > 1000 then

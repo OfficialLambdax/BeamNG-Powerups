@@ -292,7 +292,7 @@ M.whileActive = function(data, origin_id, dt)
 	
 	local origin_vehicle = getObjectByID(origin_id)
 	if MathUtil.velocity(origin_vehicle:getVelocity()) > 3 then
-		Ui.target(origin_id).Toast.info('Must stand still', nil, 1000)
+		Ui.target(origin_id).Toast.info("To aim and fire the sniper", 'Must stand still', 1000)
 		data.stand_still_timer:stopAndReset()
 	end
 	

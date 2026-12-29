@@ -105,7 +105,7 @@ M[Hotkey.Fire] = function(data, origin_id, state)
 	
 	local vehicle = getObjectByID(origin_id)
 	if MathUtil.velocity(vehicle:getVelocity()) > 1 then
-		Ui.target(origin_id).Toast.info('Must stand still', nil, 2)
+			Ui.target(origin_id).Toast.info("to place Landmine", 'Must stand still', 1000)
 		return
 	end
 	
@@ -146,6 +146,8 @@ M.onTargetSelect = function(data, target_info, origin_id)
 	marker:setPosRot(origin_pos.x, origin_pos.y, origin_pos.z - 0.1, 0, 0, 0, 1)
 	marker.scale = vec3(2.5, 2.5, 2)
 	marker:registerObject("banana_" .. Util.randomName())
+
+	Ui.target(origin_id).Toast.info("Landmine placed!", nil, 1000)
 	
 	Placeable(origin_pos, vec3(3, 3, 3))
 		:setData({

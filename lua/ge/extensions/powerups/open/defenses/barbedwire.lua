@@ -62,7 +62,7 @@ M.whileActive = function(data, origin_id, dt)
 	
 	if not data.selected then
 		if MathUtil.velocity(vehicle:getVelocity()) > 1 then
-			Ui.target(origin_id).Toast.info('Must stand still', nil, 1000)
+			Ui.target(origin_id).Toast.info("to place Spike Strip", 'Must stand still', 1000)
 			return whileActive.Continue()
 		end
 		local veh_dir = vehicle:getDirectionVector()
