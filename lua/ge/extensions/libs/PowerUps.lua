@@ -22,7 +22,7 @@ local Pot = require("libs/Pot")
 local Ui = require("libs/extender/Ui")
 
 local M = {
-	_VERSION = "0.5.5", -- 08.08.2026 DD.MM.YYYY
+	_VERSION = "0.5.6", -- 29.12.2026 DD.MM.YYYY
 	_BRANCH = "alpha",
 	_NAME = "enums"
 }
@@ -39,7 +39,7 @@ local ROUTINE_LOCATIONS_ROTATION = 5000 -- dynamic (ROTATION_TIME / #LOCATIONS).
 
 local ROUTINE_POWERUPS_CHECK_RENDER_DISTANCE = 2500 -- dynamic (500 - 2500). Depends on camera velocity
 local ROUTINE_POWERUPS_CHECK_TRAFFIC = 10000
-local ROUTINE_POWERUPS_BASIC_DISPLAY_REFRESH = 5000
+local ROUTINE_POWERUPS_BASIC_DISPLAY_REFRESH = 2500
 
 -- these vars also exist in the extender. if change then also update there
 local SUBJECT_SINGLEPLAYER = "!singleplayer"
@@ -166,16 +166,17 @@ simplePowerUpDisplay = function()
 			if powerup_active == nil then return end
 			
 			local clear_name = powerup_active.clear_name
-			local str = clear_name
+			local title = string.format("Available Level %s Powerup", vehicle.charge)
+			local msg = clear_name
 			
 			guihooks.trigger('toastrMsg', {
 				type = "success",
 				--label = "", -- ??
 				--context = "", -- ??
-				title = "",
-				msg = str,
+				title = title,
+				msg = msg,
 				config = {
-					timeOut = ROUTINE_POWERUPS_BASIC_DISPLAY_REFRESH - 500,
+					timeOut = ROUTINE_POWERUPS_BASIC_DISPLAY_REFRESH * 1.1,
 					--extendedTimeOut = 0, -- ??
 				},
 			})
